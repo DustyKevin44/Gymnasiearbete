@@ -75,6 +75,8 @@ public class MenuState : GameState
         {
             var gameState = Global.SaveManager.StartFromSave(_game, _graphicsDevice, _content, save.Value.GameId);
             _game.ChangeState(gameState);
+            if (e is ButtonEventArgs args)
+                Global.TimeGameStarted = (int)args.gameTime.TotalGameTime.TotalSeconds;
         }
         else
         {

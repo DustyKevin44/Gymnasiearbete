@@ -23,7 +23,7 @@ public class SpawnerSystem : EntityUpdateSystem
         foreach (var entity in ActiveEntities)
         {
             SpawnerComponent spawner = _spawnerMapper.Get(entity);
-            if (spawner.Elapsed.Seconds >= spawner.NextSpawn)
+            if (spawner.Elapsed.TotalSeconds >= spawner.NextSpawn)
             {
                 if (spawner.Type.ToLower() == "slime")
                 {

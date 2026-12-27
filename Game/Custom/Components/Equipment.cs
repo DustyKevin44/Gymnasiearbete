@@ -68,6 +68,8 @@ public class Equipment
     {
         if (TryGet(slot, out entity))
         {
+            if (Utils.TryGet(entity, out Equipable eq))
+                eq.Parent = null;
             _equipment[slot].Entity = null;
             return true;
         }
@@ -78,6 +80,10 @@ public class Equipment
     {
         if (!_equipment.TryGetValue(slot, out EquipmentSlot value)) throw new Exception("Equipment slot '" + slot + "' does not exist.");
         var old = value.Entity;
+        if (old is not null && Utils.TryGet(old, out Equipable oldEq))
+            oldEq.Parent = null;
+        if (replacement is not null && Utils.TryGet(replacement, out Equipable newEq))
+            newEq.Parent = Parent;
         value.Entity = replacement;
         return old;
     }

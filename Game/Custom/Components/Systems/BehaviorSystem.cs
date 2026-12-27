@@ -52,7 +52,7 @@ public class BehaviorSystem : EntityUpdateSystem
             if (behavior.Target is not null && Utils.TryGet(behavior.Target, out Transform2 targetTransform))
             {
                 float distance = Vector2.Distance(transform.Position, targetTransform.Position);
-                Vector2 direction = (targetTransform.Position - transform.Position).NormalizedCopy();
+                Vector2 direction = distance > 0f ? (targetTransform.Position - transform.Position) / distance : Vector2.Zero;
 
                 if (behavior.State == EnemyState.Targeting)
                 {

@@ -67,7 +67,7 @@ namespace Game.Custom.Saving
                         PositionY REAL NOT NULL,
                         Type TEXT NOT NULL,
                         HP INTEGER NOT NULL,
-                        EquipedBy INTEGET NULL,
+                        EquipedBy INTEGER NULL,
                         FOREIGN KEY (GameId) REFERENCES GameSaves(GameId)
                     );";
 
@@ -116,7 +116,7 @@ namespace Game.Custom.Saving
                         {
                             GameId = reader.GetInt32(0),
                             SaveName = reader.GetString(1),
-                            PlayTime = reader.GetInt16(2),
+                            PlayTime = reader.GetInt32(2),
                             LastTimePlayed = reader.GetInt64(3)
                         });
                     }
@@ -249,7 +249,7 @@ namespace Game.Custom.Saving
 
                 using (var command = new SQLiteCommand(query, connection))
                 {
-                    command.Parameters.AddWithValue("@gTime", gameTime.TotalGameTime.Seconds - Global.TimeGameStarted);
+                    command.Parameters.AddWithValue("@gTime", (int)gameTime.TotalGameTime.TotalSeconds - Global.TimeGameStarted);
                     command.Parameters.AddWithValue("@currTime", DateTimeOffset.UtcNow.ToUnixTimeSeconds());
                     command.Parameters.AddWithValue("@gid", gameId);
                     command.ExecuteNonQuery();

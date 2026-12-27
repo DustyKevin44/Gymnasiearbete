@@ -201,7 +201,7 @@ public class MainGameState : GameState
                     enemyCollisionLayer.Space.Insert(collisionBox);
                 }
             }
-            if (Utils.TryGet(entity, out HitBox hurtBox))
+            if (Utils.TryGet(entity, out HurtBox hurtBox))
             {
                 if (entity.Has<PlayerComponent<StdActions>>())
                 {

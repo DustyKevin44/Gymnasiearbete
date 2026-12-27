@@ -143,7 +143,7 @@ public class PlayerSystem : EntityUpdateSystem
                             if (melee.IsOffCooldown(gameTime))
                             {
                                 Melee.Attack(Weapon);
-                                melee.previousTimeUsed = gameTime.TotalGameTime.Seconds;
+                                melee.previousTimeUsed = (float)gameTime.TotalGameTime.TotalSeconds;
                             }
                         }
 
@@ -153,7 +153,7 @@ public class PlayerSystem : EntityUpdateSystem
                             if (ranged.IsOffCooldown(gameTime))
                             {
                                 Ranged.Attack(Weapon, mouseDirection);
-                                ranged.previousTimeUsed = gameTime.TotalGameTime.Seconds;
+                                ranged.previousTimeUsed = (float)gameTime.TotalGameTime.TotalSeconds;
                             }
                         }
                     }

@@ -24,6 +24,11 @@ public static class Utils
 
     public static bool TryGet<T>(Entity entity, out T component) where T : class
     {
+        if (entity is null)
+        {
+            component = null;
+            return false;
+        }
         component = entity.Get<T>(); // component is null if entity does not have T
         return entity.Has<T>();
     }

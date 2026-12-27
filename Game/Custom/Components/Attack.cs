@@ -12,7 +12,7 @@ public abstract class Attack(float damage, float cooldown)
     public float previousTimeUsed;
     public int ComboCounter = 0;
 
-    public bool IsOffCooldown(GameTime gameTime) => (gameTime.TotalGameTime.Seconds - previousTimeUsed) >= Cooldown;
+    public bool IsOffCooldown(GameTime gameTime) => ((float)gameTime.TotalGameTime.TotalSeconds - previousTimeUsed) >= Cooldown;
 }
 
 

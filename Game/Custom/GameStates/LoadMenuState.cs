@@ -100,7 +100,7 @@ namespace Game.Custom.GameStates
                 Console.WriteLine($"Loading GameId: {gameId}");
                 var gameState = Global.SaveManager.StartFromSave(_game, _graphicsDevice, _content, gameId);
                 _game.ChangeState(gameState);
-                Global.TimeGameStarted = gameTime.TotalGameTime.Seconds;
+                Global.TimeGameStarted = (int)gameTime.TotalGameTime.TotalSeconds;
             }
             else
             {

@@ -100,7 +100,7 @@ public static class EntityFactory
         var slime = Global.World.CreateEntity();
         slime.Attach(new Transform2(position));
         slime.Attach(new VelocityComponent(Vector2.Zero));
-        slime.Attach(new Behavior(TargetingBehaviour.GoTowards, 10000f, 100f, 100f, Global.Players.First())); // <-- Maybe allow for multiple targets in the future
+        slime.Attach(new Behavior(TargetingBehaviour.GoTowards, 10000f, 100f, 100f, Global.Players.FirstOrDefault(defaultValue: null))); // <-- Maybe allow for multiple targets in the future
         slime.Attach(new AnimatedSprite(Global.ContentLibrary.Animations["slime"], "slimeAnimation") { Color = colors[Global.Random.Next(0, 5)] });
         slime.Attach(new HealthComponent(Hp, 100));
         slime.Attach(slimeCollision);
@@ -210,12 +210,14 @@ public static class EntityFactory
                 throw new Exception("RangedType '" + ranged.RangedType + "' not implemented.");
         }
 
+        var hitBox = new HitBox(new RectangleF(Vector2.Zero, new(10, 10)), "PlayerHit");
         var projectile = Global.World.CreateEntity();
         projectile.Attach(new Transform2(position));
         projectile.Attach(new VelocityComponent(direction * ranged.Speed));
-        projectile.Attach(new HitBox(new RectangleF(Vector2.Zero, new(10, 10)), "PlayerHit"));
+        projectile.Attach(hitBox);
         projectile.Attach(new SpriteComponent(sprite));
 
+        hitBox.Parent = projectile;
         return projectile;
     }
 }
